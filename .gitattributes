@@ -1,0 +1,40 @@
+# Force LF line endings for files that must be Unix-compatible regardless of
+# the host OS or git's core.autocrlf setting.
+* text=auto eol=lf
+
+# Shell scripts MUST be LF — CRLF breaks shebangs on Linux/WSL/macOS.
+*.sh        text eol=lf
+*.bash      text eol=lf
+
+# Backend / config — keep LF for consistency.
+*.py        text eol=lf
+*.toml      text eol=lf
+*.ini       text eol=lf
+*.cfg       text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
+*.env       text eol=lf
+*.env.example text eol=lf
+
+# Frontend.
+*.js        text eol=lf
+*.jsx       text eol=lf
+*.ts        text eol=lf
+*.tsx       text eol=lf
+*.css       text eol=lf
+*.html      text eol=lf
+*.json      text eol=lf
+
+# Markdown.
+*.md        text eol=lf
+
+# Binary — never normalise.
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.pdf       binary
+*.db        binary
+*.sqlite    binary
+*.sqlite3   binary

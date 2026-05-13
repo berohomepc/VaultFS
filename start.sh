@@ -1,18 +1,12 @@
 #!/usr/bin/env bash
-# Launch a VaultFS instance that has already been set up by install.sh.
-
+# Convenience wrapper — start an already-installed VaultFS.
 set -euo pipefail
-
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKEND="$ROOT/backend"
-VENV="$BACKEND/.venv"
-
-if [ ! -d "$VENV" ] || [ ! -f "$BACKEND/.env" ]; then
-    echo "VaultFS is not set up yet. Run ./install.sh first." >&2
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if command -v python3 >/dev/null 2>&1; then
+    exec python3 "$HERE/install.py" start "$@"
+elif command -v python >/dev/null 2>&1; then
+    exec python "$HERE/install.py" start "$@"
+else
+    echo "python3 (3.10+) is required but not found in PATH." >&2
     exit 1
 fi
-
-# shellcheck disable=SC1091
-source "$VENV/bin/activate"
-cd "$BACKEND"
-exec uvicorn main:app --host 0.0.0.0 --port 8000
